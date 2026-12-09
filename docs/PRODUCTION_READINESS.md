@@ -1,27 +1,27 @@
-# Production Readiness Plan — EarnWorld Rewards
+# Production Readiness — EarnWorld Rewards
 
-Status: DEMO ONLY — not production-ready. Current points and task completion are stored in browser localStorage and have no cash value. The fixed referral code and demo tasks are not a real rewards ledger.
+Status: HOSTED DEMO MODULE — not a cash-rewards or production payout service.
 
-## Production scope
-- Server-side accounts, verified email, secure authentication, MFA/passkeys, recovery, and session revocation.
-- Server-authoritative points ledger with immutable entries, unique transaction IDs, idempotency, balance reconciliation, and fraud monitoring.
-- Task eligibility and completion validated on the server; prevent replay, duplicate claims, device manipulation, referral self-dealing, and bot abuse.
-- Referral attribution with clear terms, anti-fraud checks, and transparent qualification rules.
-- Admin console with least-privilege roles and audited adjustments; no direct balance editing without a reason and approval.
+EarnWorld Rewards is served by Central AI Command Center at:
+- App: https://central-ai-command-center.onrender.com/apps/rewards/
+- Shared account: https://central-ai-command-center.onrender.com/account/
 
-## Rewards, cash and compliance
-- Do not advertise points as money or promise cash conversion until a funded, legally reviewed rewards program exists.
-- Keep withdrawals, gift cards, cash-out and payouts disabled until business/legal review, provider approval, identity/tax requirements, geographic eligibility, sanctions/AML screening where applicable, fraud controls, and sufficient reserve funding are complete.
-- AI/support staff cannot create, reverse, or pay rewards without a recorded approval and ledger event.
-- Publish earning rules, expiry, limits, eligibility, prohibited behavior, dispute process, privacy notice, and support contact.
+## Implemented in the hosted beta
+- Uses the Central AI shared account and PostgreSQL-backed application.
+- Demo task ledger and per-account task claims.
+- Reward points are test/demo points only; they have no cash value and cannot be transferred or withdrawn.
+- No cash reward, gift-card, payout or payment processor is enabled.
 
-## Customer service
-- AI can explain published task rules and read a user's authenticated ledger/status.
-- Escalate missing points, suspected fraud, account takeover, identity/payment issues, appeals, and privacy/legal requests to a human.
-- Every adjustment or appeal must be traceable to a ticket and immutable ledger event.
+## Still required before a public rewards programme
+- Publish precise eligibility, task evidence, points expiry, limits, prohibited conduct, appeals and privacy/support terms.
+- Complete anti-bot, replay, duplicate-claim, referral-abuse and concurrency testing.
+- Complete independent security, privacy, tax and jurisdiction-specific legal review.
+- Select and obtain approval for any future funded rewards/payment provider; implement signed webhooks, idempotency, reconciliation and an auditable ledger.
+- Establish sufficient funding/reserves and human support for disputes and fraud cases.
+- Test monitoring, backup/restore and account recovery.
 
-## Release gates
-- Remove localStorage as source of truth; implement backend and transactional database.
-- Automated tests for task replay, concurrency, referrals, ledger integrity, authorization, and reconciliation.
-- Security/privacy review, monitoring, backup/restore drill, rate limits, abuse detection, support workflow, and legal review.
-- Staged rollout with points clearly labelled as non-cash until any future redemption program is approved.
+## Safety and release gates
+- Never describe demo points as money or promise cash conversion.
+- Keep withdrawals, gift cards and payouts disabled until legal, provider, identity/tax and fraud-control requirements are satisfied.
+- AI/support tools must not create or reverse financial rewards without a recorded human approval and immutable ledger event.
+- Launch only as a clearly labelled staged beta after the applicable release gates are signed off.
